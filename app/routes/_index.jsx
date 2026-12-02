@@ -144,6 +144,33 @@ const CHAQUETAS = `#graphql
   }
 `;
 
+const CHAQUETAS_HOMBRE = `#graphql
+  query ChaquetasHombre {
+    collection(handle: "chaquetas-hombre") {
+      products(first: 16) {
+        nodes {
+          id title handle description availableForSale
+          priceRange { minVariantPrice { amount currencyCode } }
+      compareAtPriceRange { minVariantPrice { amount } }
+          images(first: 4) { nodes { url } }
+          metafields(identifiers: [{namespace: "reviews", key: "rating"}, {namespace: "reviews", key: "rating_count"}]) {
+            key
+            value
+          }
+        }
+      }
+    }
+  }
+`;
+
+const HANDLES_MUJER = `#graphql
+  query HandlesMujer {
+    collection(handle: "chaquetas-mujer") {
+      products(first: 50) { nodes { handle } }
+    }
+  }
+`;
+
 const CAMISAS = `#graphql
   query Camisas {
     collection(handle: "camisetas") {
@@ -332,11 +359,13 @@ export async function loader({context}) {
   // El catalogo del home se guarda 3 minutos: son siete consultas que no
   // cambian entre un toque y otro, y sin esto cada vuelta al inicio las
   // volvia a pedir todas.
-  const [gorrasData, chaquetasData, comboData, windsorData, camisasData, catsData, botasData] =
+  const [gorrasData, chaquetasData, chaquetasHombreData, handlesMujerData, comboData, windsorData, camisasData, catsData, botasData] =
     await recordar('home-catalogo', 3, async () =>
       Promise.all([
         context.storefront.query(GORRAS, fresco),
         context.storefront.query(CHAQUETAS, fresco),
+        context.storefront.query(CHAQUETAS_HOMBRE, fresco),
+        context.storefront.query(HANDLES_MUJER, fresco),
         context.storefront.query(COMBO, fresco),
         context.storefront.query(WINDSOR, fresco),
         context.storefront.query(CAMISAS, fresco),
@@ -426,6 +455,31 @@ export async function loader({context}) {
     desc: (p.description || '').replace(/\s+/g, ' ').trim().slice(0, 165),
     ...estrellas(p.metafields),
   }));
+
+  // Chaquetas de hombre: solo las que se pueden comprar y que no esten tambien
+  // en la coleccion de mujer, para que la seccion no muestre prendas de mujer.
+  const handlesMujer = new Set(
+    (handlesMujerData.collection?.products.nodes || []).map((p) => p.handle)
+  );
+  const chaquetasHombre = (chaquetasHombreData.collection?.products.nodes || [])
+    .filter((p) => p.availableForSale && !handlesMujer.has(p.handle))
+    .slice(0, 10)
+    .map((p) => ({
+      id: p.id,
+      disponible: p.availableForSale,
+      titulo: p.title,
+      handle: p.handle,
+      precio: fmt.format(Number(p.priceRange.minVariantPrice.amount)),
+      antes: Number(p.compareAtPriceRange?.minVariantPrice?.amount) > 0 &&
+        Number(p.compareAtPriceRange.minVariantPrice.amount) > Number(p.priceRange.minVariantPrice.amount)
+        ? fmt.format(Number(p.compareAtPriceRange.minVariantPrice.amount))
+        : null,
+      imgs: p.images.nodes.slice(0, 2).map((n) => optimizar(n.url, 420)),
+      img1: optimizar(p.images.nodes[0]?.url, 420),
+      img2: optimizar(p.images.nodes[1]?.url || p.images.nodes[0]?.url, 420),
+      desc: (p.description || '').replace(/\s+/g, ' ').trim().slice(0, 165),
+      ...estrellas(p.metafields),
+    }));
 
   const aItem = (p) => {
     if (!p) return null;
@@ -551,6 +605,7 @@ export async function loader({context}) {
     combo,
     gorras,
     chaquetas,
+    chaquetasHombre,
     vendidos: fuenteVendidos.map((p) => ({
       id: p.id,
       titulo: p.title,
@@ -616,7 +671,7 @@ export default function HomeNuevo() {
     window.addEventListener('ranch-cart-updated', leer);
     return () => window.removeEventListener('ranch-cart-updated', leer);
   }, []);
-  const {vendidos, gorras, chaquetas, combo, destacada, camisas, cats, botas} = useLoaderData();
+  const {vendidos, gorras, chaquetas, chaquetasHombre, combo, destacada, camisas, cats, botas} = useLoaderData();
 
 
   return (
@@ -751,6 +806,29 @@ export default function HomeNuevo() {
             ))}
           </Rail>
         </section>
+
+        {chaquetasHombre?.length > 0 && (
+          <section className="hn-gorras" aria-label="Colección de chaquetas de hombre">
+            <header className="hn-gorras-head hn-head-largo">
+              <div>
+                <p className="hn-gorras-eyebrow">Colección</p>
+                <h2 className="hn-gorras-title">Chaquetas de hombre</h2>
+              </div>
+              <Link to="/collections/chaquetas-hombre" className="hn-gorras-link">
+                Ver todas
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+            </header>
+
+            <Rail className="hn-rail-chaquetas">
+              {chaquetasHombre.map((p) => (
+                <Tarjeta key={p.id} p={p} badge="Chaqueta" ruta="/products/" />
+              ))}
+            </Rail>
+          </section>
+        )}
 
         <Lienzo />
 
