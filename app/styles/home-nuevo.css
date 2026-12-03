@@ -7589,81 +7589,109 @@ html.con-franja .hc-volver { margin-top: 6px; }
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 18px;
-  background: #f5f0e6;
-  color: #1c1712;
+  border-radius: 20px;
+  background: #1c1712;
+  color: #f5f0e6;
   text-decoration: none;
-  border: 1px solid rgba(28,23,18,.10);
-  box-shadow: 0 1px 2px rgba(43,31,20,.06), 0 16px 34px -24px rgba(43,31,20,.5);
+  padding: 17px 16px 15px;
+  box-shadow: 0 2px 4px rgba(43,31,20,.12), 0 22px 40px -26px rgba(43,31,20,.75);
 }
 .pk:active { transform: scale(.995); }
 
-.pk-fotos {
+.pk-cab {
   display: flex;
-  gap: 5px;
-  padding: 10px 10px 0;
-}
-.pk-fotos img {
-  flex: 1 1 0;
-  min-width: 0;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 9px;
-  background: #fffdf8;
-}
-
-.pk-cuerpo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 11px 15px 15px;
+  align-items: center;
+  justify-content: space-between;
 }
 .pk-rotulo {
   font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: .16em;
+  font-weight: 800;
+  letter-spacing: .2em;
   text-transform: uppercase;
-  color: #5c6b3c;
+  color: #c98a6a;
 }
-.pk-titulo {
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -.02em;
-  color: #1c1712;
-}
-.pk-precios {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: 3px;
-}
-.pk-precios b { font-size: 16px; font-weight: 800; color: #1c1712; letter-spacing: -.01em; }
-.pk-precios em { font-style: normal; font-size: 11.5px; font-weight: 600; color: rgba(28,23,18,.45); }
-
-.pk-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 11px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: #4c5730;
-  color: #f7f3e6;
-  font-size: 12px;
-  font-weight: 800;
-}
-
 .pk-sello {
-  padding: 3px 7px;
+  padding: 4px 8px;
   border-radius: 5px;
-  background: rgba(76,87,48,.14);
-  color: #4c5730;
+  background: #b34a2a;
+  color: #fff8ee;
   font-size: 10.5px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.01em;
+}
+
+.pk-fotos {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0 18px;
+  gap: 7px;
+}
+.pk-fotos img {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f3ede2;
+  border: 1px solid rgba(245,240,230,.18);
+  box-shadow: 0 12px 20px -10px rgba(0,0,0,.9);
+}
+
+
+.pk-titulo {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  color: #f5f0e6;
+}
+
+.pk-cada {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #e9c9a8;
+  color: #1c1712;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.pk-ahorro {
+  display: block;
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(245,240,230,.62);
+}
+.pk-ahorro b { color: #f5f0e6; font-weight: 800; }
+
+.pk-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 11px;
+  background: #b34a2a;
+  color: #fff8ee;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.pk-nota {
+  display: block;
+  margin-top: 9px;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(245,240,230,.5);
+  letter-spacing: .02em;
 }
 
 /* ---------- upsell: hoja que aparece después de "Comprar ahora" ---------- */
