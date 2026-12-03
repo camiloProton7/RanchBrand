@@ -8005,3 +8005,67 @@ html.con-franja .hc-volver { margin-top: 6px; }
   .hn-pieza-precio { font-size: 22px; }
   .hn-pieza-btn { max-width: 340px; }
 }
+
+/* ---------- bonos de regalo ---------- */
+.bo { padding-top: 64px; background: #f5f0e6; }
+.bo-intro { padding: 30px 20px 10px; }
+.bo-sobre {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .2em;
+  text-transform: uppercase; color: #b34a2a; margin-bottom: 12px;
+}
+.bo-intro h1 {
+  font-size: 34px; font-weight: 800; line-height: 1.02; letter-spacing: -.035em; color: #1c1712;
+}
+.bo-intro p {
+  margin-top: 14px; font-size: 14.5px; line-height: 1.45; color: #5b5147; max-width: 34ch;
+}
+
+.bo-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 22px 16px 8px;
+}
+.bo-card {
+  background: #fffdf8; border: 1px solid rgba(28,23,18,.10); border-radius: 16px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.bo-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #efe9dd; }
+.bo-cuerpo { padding: 11px 11px 12px; display: flex; flex-direction: column; gap: 3px; }
+.bo-monto { font-size: 19px; font-weight: 800; color: #1c1712; letter-spacing: -.02em; }
+.bo-nota { font-size: 10.5px; font-weight: 600; color: #8a7a69; }
+.bo-btn {
+  margin-top: 9px; display: block; text-align: center; text-decoration: none;
+  background: #b34a2a; color: #fff8ee; font-size: 13px; font-weight: 800;
+  padding: 11px; border-radius: 9px;
+}
+.bo-btn:active { transform: scale(.99); }
+
+.bo-pasos, .bo-legal { padding: 26px 20px 4px; }
+.bo-pasos h2, .bo-legal h2 {
+  font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #1c1712; margin-bottom: 12px;
+}
+.bo-pasos ol, .bo-legal ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.bo-pasos li {
+  font-size: 13.5px; line-height: 1.4; color: #5b5147;
+  padding-left: 26px; position: relative; counter-increment: paso;
+}
+.bo-pasos ol { counter-reset: paso; }
+.bo-pasos li::before {
+  content: counter(paso); position: absolute; left: 0; top: -1px;
+  width: 19px; height: 19px; border-radius: 50%; background: #1c1712; color: #f5f0e6;
+  font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.bo-pasos li b { color: #1c1712; }
+.bo-legal li {
+  font-size: 12px; line-height: 1.45; color: #6b6156; padding-left: 12px; position: relative;
+}
+.bo-legal li::before {
+  content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px;
+  border-radius: 50%; background: #b34a2a;
+}
+.bo-legal { padding-bottom: 30px; }
+
+@media (min-width: 600px) {
+  .bo-grid { grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; }
+  .bo-intro, .bo-pasos, .bo-legal { max-width: 1100px; margin: 0 auto; }
+  .bo-intro h1 { font-size: 52px; }
+}
