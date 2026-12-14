@@ -461,6 +461,67 @@ export type OfertasPublicasQuery = {
   };
 };
 
+export type BonosQueryVariables = StorefrontAPI.Exact<{[key: string]: never}>;
+
+export type BonosQuery = {
+  b25?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<StorefrontAPI.ProductVariant, 'id'> & {
+            price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          }
+        >;
+      };
+    }
+  >;
+  b50?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<StorefrontAPI.ProductVariant, 'id'> & {
+            price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          }
+        >;
+      };
+    }
+  >;
+  b100?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<StorefrontAPI.ProductVariant, 'id'> & {
+            price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          }
+        >;
+      };
+    }
+  >;
+  b200?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<StorefrontAPI.ProductVariant, 'id'> & {
+            price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          }
+        >;
+      };
+    }
+  >;
+};
+
 export type DestacadosCestaQueryVariables = StorefrontAPI.Exact<{
   [key: string]: never;
 }>;
@@ -1017,6 +1078,10 @@ interface GeneratedQueryTypes {
   '#graphql\n        query OfertasPublicas {\n          products(first: 250) {\n            nodes {\n              title\n              handle\n              productType\n              featuredImage { url altText }\n              variants(first: 40) { nodes { price { amount } compareAtPrice { amount } availableForSale } }\n            }\n          }\n        }': {
     return: OfertasPublicasQuery;
     variables: OfertasPublicasQueryVariables;
+  };
+  '#graphql\n  query Bonos {\n    b25: product(handle: "bono-de-regalo-25000") { title handle featuredImage { url altText }\n      variants(first: 1) { nodes { id price { amount currencyCode } } } }\n    b50: product(handle: "bono-de-regalo-50000") { title handle featuredImage { url altText }\n      variants(first: 1) { nodes { id price { amount currencyCode } } } }\n    b100: product(handle: "bono-de-regalo-100000") { title handle featuredImage { url altText }\n      variants(first: 1) { nodes { id price { amount currencyCode } } } }\n    b200: product(handle: "bono-de-regalo-200000") { title handle featuredImage { url altText }\n      variants(first: 1) { nodes { id price { amount currencyCode } } } }\n  }\n': {
+    return: BonosQuery;
+    variables: BonosQueryVariables;
   };
   '#graphql\n  query DestacadosCesta {\n    collection(handle: "gorras") {\n      products(first: 6, sortKey: BEST_SELLING) {\n        nodes {\n          id\n          title\n          handle\n          priceRange { minVariantPrice { amount } }\n          images(first: 1) { nodes { url } }\n        }\n      }\n    }\n  }\n': {
     return: DestacadosCestaQuery;

@@ -912,6 +912,27 @@ export default function HomeNuevo() {
 
         <Destacada p={botas} numero="02" tono="caoba" encuadre="escena" />
 
+        <section className="hn-bonos" aria-label="Bonos de regalo">
+          <Link to="/bonos" className="hn-bonos-in">
+            <span className="hn-bonos-kicker">Bono de regalo</span>
+            <span className="hn-bonos-title">Regala The Ranch.</span>
+            <span className="hn-bonos-txt">
+              Elige el monto y quien lo reciba lo gasta en lo que quiera del
+              catálogo. Llega a su correo el mismo día.
+            </span>
+            <span className="hn-bonos-montos">
+              <span>$25.000</span>
+              <span>$50.000</span>
+              <span>$100.000</span>
+              <span>$200.000</span>
+            </span>
+            <span className="hn-bonos-cta">Quiero mi bono</span>
+            <span className="hn-bonos-nota">
+              Nominativo · vale un año · solo en la web
+            </span>
+          </Link>
+        </section>
+
         <Pie />
 
         </section>

@@ -16,6 +16,7 @@ const ENTRADAS = [
   ['Botas y accesorios', '/collections/botas-1'],
   ['Personalización', '/personalizado'],
   ['El combo de gorras', '/combo-gorras'],
+  ['Bonos de regalo', '/bonos'],
 ];
 
 export default function MenuLateral({tono = 'crema'}) {
@@ -66,7 +67,7 @@ export default function MenuLateral({tono = 'crema'}) {
 
             <nav className="hn-panel-nav">
               {ENTRADAS.map(([t, to, hijos], i) => (
-                <div key={to} className="hn-panel-grupo" style={{'--n': i}}>
+                <div key={to} className={"hn-panel-grupo" + (to === '/bonos' ? ' is-bono' : '')} style={{'--n': i}}>
                   <Link to={to} onClick={() => setAbierto(false)}>
                     <span className="hn-panel-num">{String(i + 1).padStart(2, '0')}</span>
                     <span className="hn-panel-txt">{t}</span>
@@ -96,8 +97,8 @@ export default function MenuLateral({tono = 'crema'}) {
 
               <p className="hn-panel-rotulo">Ayuda</p>
 
-              <Link to="/policies/refund-policy" onClick={() => setAbierto(false)} style={{'--n': 7}}>
-                <span className="hn-panel-num">08</span>
+              <Link to="/policies/refund-policy" onClick={() => setAbierto(false)} style={{'--n': 8}}>
+                <span className="hn-panel-num">09</span>
                 <span className="hn-panel-txt">Garantía</span>
                 <span className="hn-panel-flecha" aria-hidden="true">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -111,9 +112,9 @@ export default function MenuLateral({tono = 'crema'}) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setAbierto(false)}
-                style={{'--n': 8}}
+                style={{'--n': 9}}
               >
-                <span className="hn-panel-num">09</span>
+                <span className="hn-panel-num">10</span>
                 <span className="hn-panel-txt">Seguimiento de casos</span>
                 <span className="hn-panel-flecha" aria-hidden="true">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">

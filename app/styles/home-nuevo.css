@@ -8069,3 +8069,122 @@ html.con-franja .hc-volver { margin-top: 6px; }
   .bo-intro, .bo-pasos, .bo-legal { max-width: 1100px; margin: 0 auto; }
   .bo-intro h1 { font-size: 52px; }
 }
+
+/* ---------- bonos de regalo (home) ---------- */
+.hn-bonos { padding: 0 16px; margin: 10px 0 18px; }
+.hn-bonos-in {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 26px 22px 24px;
+  border-radius: 16px;
+  background: #14110f;
+  color: #f5f0e6;
+  text-decoration: none;
+}
+.hn-bonos-in::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: #b34a2a;
+}
+.hn-bonos-kicker {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e2734b;
+}
+.hn-bonos-title {
+  display: block;
+  font-size: 32px;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+.hn-bonos-txt {
+  display: block;
+  margin-top: 10px;
+  max-width: 34ch;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(245, 240, 230, 0.74);
+}
+.hn-bonos-montos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+.hn-bonos-montos span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 1px solid rgba(245, 240, 230, 0.18);
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.hn-bonos-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #b34a2a;
+  color: #fdf9f0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hn-bonos-cta::after { content: "\2192"; font-size: 16px; }
+.hn-bonos-nota {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(245, 240, 230, 0.5);
+}
+@media (min-width: 720px) {
+  .hn-bonos { padding: 0 32px; }
+  .hn-bonos-in { padding: 40px 44px 36px; border-radius: 18px; }
+  .hn-bonos-title { font-size: 46px; }
+  .hn-bonos-montos { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
+  .hn-bonos-txt { font-size: 15px; max-width: 46ch; }
+  .hn-bonos-cta { min-height: 52px; padding: 0 28px; font-size: 14px; }
+}
+
+@media (min-width: 900px) {
+  .hn-bonos-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    column-gap: 48px;
+    grid-template-areas:
+      "kicker montos"
+      "title montos"
+      "txt montos"
+      "cta montos"
+      "nota montos";
+  }
+  .hn-bonos-kicker { grid-area: kicker; }
+  .hn-bonos-title { grid-area: title; }
+  .hn-bonos-txt { grid-area: txt; }
+  .hn-bonos-montos { grid-area: montos; grid-template-columns: repeat(2, 1fr); align-self: center; margin-top: 0; }
+  .hn-bonos-cta { grid-area: cta; justify-self: start; }
+  .hn-bonos-nota { grid-area: nota; }
+}
+
+/* entrada de bonos destacada en el menú lateral */
+.hn-panel-grupo.is-bono .hn-panel-txt { color: #b34a2a; }
+.hn-panel-grupo.is-bono .hn-panel-num { color: #b34a2a; }
+.hn-panel-grupo.is-bono .hn-panel-flecha { color: #b34a2a; }
