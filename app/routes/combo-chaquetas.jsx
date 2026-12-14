@@ -167,6 +167,9 @@ export default function ComboChaquetas() {
   }, 0);
 
   const ahorro = Math.max(0, suma - PACK);
+  const porSeparado = suma > 0 ? suma : 0;
+  const maxAhorro = Math.max(...productos.map((p) => p.precio * 2 - PACK));
+  const ultimasTallas = (p) => p.variantes.filter((v) => v.ok).length <= 2;
 
   return (
     <main className="hc cbc chc">
@@ -188,15 +191,39 @@ export default function ComboChaquetas() {
           <br />
           por <em>$190.000</em>
         </h1>
-        <p>Elige dos entre Sahara, Mojave y Rubicon. Puedes repetir el mismo modelo.</p>
+        <p>Impermeables, en la talla que quieras. Sahara, Mojave o Rubicon — puedes repetir el mismo modelo.</p>
+        <div className="chc-pills">
+          <span className="chc-pill">Ahorras hasta {money(maxAhorro)}</span>
+          <span className="chc-pill is-suave">Envío a todo Colombia</span>
+        </div>
+        <div className="chc-hero-fotos" aria-hidden="true">
+          {productos.map((p) => (p.img ? <img key={p.handle} src={p.img} alt="" loading="lazy" decoding="async" /> : null))}
+        </div>
       </section>
+
+      <div className="chc-confia" aria-label="Cómo compras">
+        <div>
+          <b>Pago seguro</b>
+          <span>Tarjeta, PSE, Nequi o contra entrega</span>
+        </div>
+        <div>
+          <b>Envío nacional</b>
+          <span>Desde $6.000, a toda Colombia</span>
+        </div>
+        <div>
+          <b>Cambio de talla</b>
+          <span>Escríbenos y lo cuadramos</span>
+        </div>
+      </div>
 
       <section className="chc-paso" aria-label="Elige tus dos chaquetas">
         <div className="chc-paso-rot">
           <b>1</b>
-          <span>Elige tus dos chaquetas</span>
-          <i>{puestos} de 2</i>
+          <span>{puestos === 2 ? 'Listo, chaquetas elegidas' : 'Elige tus dos chaquetas'}</span>
+          <i>{puestos === 2 ? '✓' : `${puestos} de 2`}</i>
         </div>
+
+        <p className="chc-ayuda">Toca una, luego la otra. Si quieres las dos iguales, toca la misma dos veces.</p>
 
         <div className="chc-grid">
           {productos.map((p) => {
@@ -221,7 +248,8 @@ export default function ComboChaquetas() {
                   )}
                 </span>
                 <span className="chc-card-nom">{p.corto}</span>
-                <span className="chc-card-precio">{money(p.precio)}</span>
+                <span className="chc-card-precio">{money(p.precio)} c/u</span>
+                {ultimasTallas(p) && <span className="chc-ultimas">Últimas tallas</span>}
               </button>
             );
           })}
@@ -233,6 +261,7 @@ export default function ComboChaquetas() {
           <div className="chc-paso-rot">
             <b>2</b>
             <span>Elige las tallas</span>
+            <i>{listos ? '✓' : '0 de 2'}</i>
           </div>
 
           <div className="chc-resumen">
@@ -277,6 +306,20 @@ export default function ComboChaquetas() {
         </section>
       )}
 
+      {puestos === 2 && (
+        <section className="chc-total" aria-label="Resumen de precio">
+          <p className="chc-total-fila">
+            <span>Comprarlas por separado</span>
+            <b>{money(porSeparado)}</b>
+          </p>
+          <p className="chc-total-fila is-hoy">
+            <span>Las dos hoy</span>
+            <b>{money(PACK)}</b>
+          </p>
+          <p className="chc-total-ahorro">Te ahorras {money(ahorro)}</p>
+        </section>
+      )}
+
       {data?.error && <p className="cbc-error">{data.error}</p>}
 
       <div className="hc-barra-pago cbc-barra">
@@ -298,8 +341,10 @@ export default function ComboChaquetas() {
             {nav.state === 'submitting'
               ? 'Armando…'
               : listos
-                ? 'Llevar el combo'
-                : 'Elige las dos'}
+                ? 'Quiero las mías'
+                : puestos === 2
+                  ? 'Elige las tallas'
+                  : 'Elige las dos'}
           </button>
         </Form>
       </div>
