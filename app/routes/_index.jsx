@@ -125,6 +125,23 @@ const COMBO = `#graphql
   }
 `;
 
+const COMBO_CHQ = `#graphql
+  query ComboChaquetasHome {
+    sahara: product(handle: "chaqueta-impermeable-sahara") {
+      title
+      featuredImage { url altText }
+    }
+    mojave: product(handle: "chaqueta-impermeable-mojave") {
+      title
+      featuredImage { url altText }
+    }
+    rubicon: product(handle: "chaqueta-impermeable-rubicon") {
+      title
+      featuredImage { url altText }
+    }
+  }
+`;
+
 const CHAQUETAS = `#graphql
   query Chaquetas {
     collection(handle: "chaquetas-mujer") {
@@ -359,7 +376,7 @@ export async function loader({context}) {
   // El catalogo del home se guarda 3 minutos: son siete consultas que no
   // cambian entre un toque y otro, y sin esto cada vuelta al inicio las
   // volvia a pedir todas.
-  const [gorrasData, chaquetasData, chaquetasHombreData, handlesMujerData, comboData, windsorData, camisasData, catsData, botasData] =
+  const [gorrasData, chaquetasData, chaquetasHombreData, handlesMujerData, comboData, windsorData, camisasData, catsData, botasData, comboChqData] =
     await recordar('home-catalogo', 3, async () =>
       Promise.all([
         context.storefront.query(GORRAS, fresco),
@@ -371,6 +388,7 @@ export async function loader({context}) {
         context.storefront.query(CAMISAS, fresco),
         context.storefront.query(CATEGORIAS, fresco),
         context.storefront.query(BOTAS, fresco),
+        context.storefront.query(COMBO_CHQ, fresco),
         calcularRanking(),
       ]),
     );
@@ -597,12 +615,22 @@ export async function loader({context}) {
       }
     : null;
 
+  const comboChq = ['sahara', 'mojave', 'rubicon']
+    .map((k) => comboChqData?.[k])
+    .filter(Boolean)
+    .map((p) => ({
+      corto: p.title.replace(/^Chaqueta\s+impermeable\s+/i, ''),
+      img: optimizar(p.featuredImage?.url, 520),
+      alt: p.featuredImage?.altText || p.title,
+    }));
+
   return {
     destacada,
     botas,
     camisas,
     cats,
     combo,
+    comboChq,
     gorras,
     chaquetas,
     chaquetasHombre,
@@ -671,7 +699,7 @@ export default function HomeNuevo() {
     window.addEventListener('ranch-cart-updated', leer);
     return () => window.removeEventListener('ranch-cart-updated', leer);
   }, []);
-  const {vendidos, gorras, chaquetas, chaquetasHombre, combo, destacada, camisas, cats, botas} = useLoaderData();
+  const {vendidos, gorras, chaquetas, chaquetasHombre, combo, comboChq, destacada, camisas, cats, botas} = useLoaderData();
 
 
   return (
@@ -827,6 +855,36 @@ export default function HomeNuevo() {
                 <Tarjeta key={p.id} p={p} badge="Chaqueta" ruta="/products/" />
               ))}
             </Rail>
+          </section>
+        )}
+
+        {comboChq?.length > 0 && (
+          <section className="hn-combochq" aria-label="Super combo de dos chaquetas">
+            <Link to="/combo-chaquetas" prefetch="intent" className="hn-combochq-in">
+              <span className="hn-combochq-strip" aria-hidden="true" />
+              <span className="hn-combochq-txt">
+                <span className="hn-combochq-kicker">Super combo</span>
+                <span className="hn-combochq-title">
+                  Dos chaquetas
+                  <br />
+                  por <em>$190.000</em>
+                </span>
+                <span className="hn-combochq-sub">
+                  Sahara, Mojave o Rubicon. Elige dos, cada una en su talla.
+                </span>
+                <span className="hn-combochq-cta">
+                  Armar mi combo
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </span>
+              <span className="hn-combochq-fotos">
+                {comboChq.map((c) => (
+                  <img key={c.corto} src={c.img} alt={c.alt} loading="lazy" decoding="async" />
+                ))}
+              </span>
+            </Link>
           </section>
         )}
 

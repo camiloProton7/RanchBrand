@@ -214,7 +214,29 @@ async function cargarColeccion({params, context, genero = ''}) {
     };
   };
 
-  const productos = c.products.nodes.map(armar);
+  let productos = c.products.nodes.map(armar);
+
+  // "Chaquetas" muestra TODO lo publicado: la colección grande no tiene las
+  // piezas nuevas (las de mujer y algunas de hombre) que sí viven en las
+  // colecciones curadas, así que se suman al final sin repetir.
+  if (handle === 'chaquetas' && !genero) {
+    const vistos = new Set(productos.map((p) => p.handle));
+    for (const sub of ['chaquetas-hombre', 'chaquetas-mujer']) {
+      try {
+        const extra = await context.storefront.query(COLECCION, {
+          ...fresco,
+          variables: {handle: sub, orden: 'MANUAL', alreves: false},
+        });
+        const nuevos = (extra?.collection?.products?.nodes || [])
+          .filter((p) => !vistos.has(p.handle))
+          .map(armar);
+        for (const p of nuevos) vistos.add(p.handle);
+        productos = productos.concat(nuevos);
+      } catch {
+        /* si falla una curada, se muestra lo que ya hay */
+      }
+    }
+  }
 
   // ── Sugeridos de OTRA colección ──────────────────────────────────────
   // Al final de cada colección se muestran prendas complementarias. Se piden
