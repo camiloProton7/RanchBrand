@@ -672,6 +672,58 @@ export type DeGeneroQuery = {
   }>;
 };
 
+export type ChaquetasComboQueryVariables = StorefrontAPI.Exact<{
+  [key: string]: never;
+}>;
+
+export type ChaquetasComboQuery = {
+  sahara?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<
+            StorefrontAPI.ProductVariant,
+            'id' | 'title' | 'availableForSale'
+          > & {price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>}
+        >;
+      };
+    }
+  >;
+  mojave?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<
+            StorefrontAPI.ProductVariant,
+            'id' | 'title' | 'availableForSale'
+          > & {price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>}
+        >;
+      };
+    }
+  >;
+  rubicon?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<
+            StorefrontAPI.ProductVariant,
+            'id' | 'title' | 'availableForSale'
+          > & {price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>}
+        >;
+      };
+    }
+  >;
+};
+
 export type GorrasComboQueryVariables = StorefrontAPI.Exact<{
   [key: string]: never;
 }>;
@@ -1106,6 +1158,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query DeGenero {\n    hombre: collection(handle: "chaquetas-hombre") {\n      products(first: 100) { nodes { handle } }\n    }\n    mujer: collection(handle: "chaquetas-mujer") {\n      products(first: 100) { nodes { handle } }\n    }\n  }\n': {
     return: DeGeneroQuery;
     variables: DeGeneroQueryVariables;
+  };
+  '#graphql\n  query ChaquetasCombo {\n    sahara: product(handle: "chaqueta-impermeable-sahara") {\n      title\n      handle\n      featuredImage { url altText }\n      variants(first: 20) {\n        nodes { id title availableForSale price { amount currencyCode } }\n      }\n    }\n    mojave: product(handle: "chaqueta-impermeable-mojave") {\n      title\n      handle\n      featuredImage { url altText }\n      variants(first: 20) {\n        nodes { id title availableForSale price { amount currencyCode } }\n      }\n    }\n    rubicon: product(handle: "chaqueta-impermeable-rubicon") {\n      title\n      handle\n      featuredImage { url altText }\n      variants(first: 20) {\n        nodes { id title availableForSale price { amount currencyCode } }\n      }\n    }\n  }\n': {
+    return: ChaquetasComboQuery;
+    variables: ChaquetasComboQueryVariables;
   };
   '#graphql\n  query GorrasCombo {\n    products(first: 100, sortKey: BEST_SELLING) {\n      nodes {\n        title\n        handle\n        productType\n        featuredImage { url altText }\n        variants(first: 5) {\n          nodes { id price { amount currencyCode } availableForSale }\n        }\n      }\n    }\n  }\n': {
     return: GorrasComboQuery;
