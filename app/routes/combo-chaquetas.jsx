@@ -49,6 +49,21 @@ async function cargarCombo({context}) {
     : {cache: context.storefront.CacheShort()};
   const data = await context.storefront.query(QUERY, opt);
 
+  // Stock real por variante (el Storefront no lo expone con el token público).
+  // Si el endpoint no responde, se cae a availableForSale.
+  let stock = null;
+  try {
+    const r = await fetch(ENDPOINT, {headers: {Accept: 'application/json'}});
+    if (r.ok) stock = (await r.json())?.stock || null;
+  } catch {
+    /* sin stock: se usa availableForSale */
+  }
+  const hayStock = (vid) => {
+    if (!stock) return true;
+    const n = stock[vid];
+    return n === undefined || n === null || n > 0;
+  };
+
   const productos = ['sahara', 'mojave', 'rubicon']
     .map((k) => data?.[k])
     .filter(Boolean)
@@ -57,7 +72,7 @@ async function cargarCombo({context}) {
         .map((v) => ({
           vid: v.id.split('/').pop(),
           titulo: v.title,
-          ok: !!v.availableForSale,
+          ok: !!v.availableForSale && hayStock(String(v.id).split('/').pop()),
           precio: Number(v.price.amount),
         }))
         .sort(
