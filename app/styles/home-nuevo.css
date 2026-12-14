@@ -8190,66 +8190,177 @@ html.con-franja .hc-volver { margin-top: 6px; }
 .hn-panel-grupo.is-bono .hn-panel-flecha { color: #b34a2a; }
 
 /* ---------- combo de dos chaquetas ---------- */
-.chc-slot { padding: 20px 20px 0; }
-.chc-rotulo {
+.chc { padding-bottom: 96px; }
+
+.chc-hero {
+  padding: calc(84px + env(safe-area-inset-top)) 20px 28px;
+  background: #14110f;
+  color: #f5f0e6;
+}
+.chc-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e2734b;
+}
+.chc-hero h1 {
+  margin: 0 0 12px;
+  font-family: ui-sans-serif, -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 40px;
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.chc-hero h1 em { font-style: normal; color: #e2734b; }
+.chc-hero p {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(245, 240, 230, 0.72);
+}
+
+.chc-paso { padding: 22px 20px 0; }
+.chc-paso-rot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(20, 17, 15, 0.62);
+}
+.chc-paso-rot b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #14110f;
+  color: #f5f0e6;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.chc-paso-rot i {
+  margin-left: auto;
+  font-style: normal;
+  color: #b34a2a;
+}
+
+.chc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.chc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.chc-card-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 17, 15, 0.06);
+  transition: box-shadow 0.18s ease, transform 0.12s ease;
+}
+.chc-card:active .chc-card-img { transform: scale(0.98); }
+.chc-card.is-on .chc-card-img { box-shadow: 0 0 0 2px #b34a2a, 0 6px 16px rgba(179, 74, 42, 0.18); }
+.chc-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chc-sellos { position: absolute; top: 6px; left: 6px; display: flex; gap: 4px; }
+.chc-sellos b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #b34a2a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.chc-card-nom { font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; color: #14110f; }
+.chc-card-precio { font-size: 11px; font-weight: 500; color: rgba(20, 17, 15, 0.5); }
+
+.chc-resumen { display: flex; flex-direction: column; gap: 10px; }
+.chc-linea {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 14px;
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 1px 2px rgba(20, 17, 15, 0.05);
+}
+.chc-linea-num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: #14110f;
+  color: #f5f0e6;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.chc-linea-img {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.chc-linea-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chc-linea-cuerpo { flex: 1 1 auto; min-width: 0; }
+.chc-linea-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(20, 17, 15, 0.55);
+  gap: 8px;
+  margin-bottom: 8px;
 }
-.chc-cambiar {
+.chc-linea-nom { font-size: 12.5px; font-weight: 700; }
+.chc-quitar {
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   font-size: 9px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #b34a2a;
   cursor: pointer;
 }
-.chc-modelos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.chc-modelo { padding: 6px 6px 8px; }
-.chc-modelo .cbc-name { font-size: 11.5px; }
-.chc-modelo .cbc-price { font-size: 10.5px; color: rgba(20, 17, 15, 0.5); }
-.chc-tallas { margin-top: 14px; }
-.chc-tallas-rot {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(20, 17, 15, 0.45);
-}
+
 .chc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chc-chip {
-  min-width: 44px;
-  height: 40px;
-  padding: 0 8px;
+  min-width: 40px;
+  height: 38px;
+  padding: 0 11px;
   border: 1px solid rgba(20, 17, 15, 0.16);
-  border-radius: 10px;
-  background: #fffdf8;
+  border-radius: 999px;
+  background: #fff;
   color: #14110f;
-  font-family: inherit;
-  font-size: 12.5px;
+  font: inherit;
+  font-size: 12px;
   font-weight: 650;
   cursor: pointer;
 }
-.chc-chip.is-on {
-  border-color: #b34a2a;
-  background: #b34a2a;
-  color: #fff5ec;
-}
+.chc-chip.is-on { border-color: #b34a2a; background: #b34a2a; color: #fff5ec; }
 .chc-chip:disabled {
   border-color: rgba(20, 17, 15, 0.08);
   background: rgba(20, 17, 15, 0.04);
@@ -8257,7 +8368,20 @@ html.con-franja .hc-volver { margin-top: 6px; }
   text-decoration: line-through;
   cursor: default;
 }
+
+.chc-ahorro-bar {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #b34a2a;
+  white-space: nowrap;
+}
+
 @media (min-width: 720px) {
-  .chc-slot, .cbc-intro { max-width: 760px; margin: 0 auto; }
-  .chc-modelos { gap: 12px; }
+  .chc-paso { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .chc-hero { padding-left: max(20px, calc(50vw - 360px)); padding-right: max(20px, calc(50vw - 360px)); }
+  .chc-hero h1 { font-size: 56px; }
+  .chc-grid { gap: 14px; max-width: 600px; }
+  .chc-resumen { max-width: 600px; }
 }

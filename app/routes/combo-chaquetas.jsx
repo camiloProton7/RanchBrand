@@ -70,7 +70,7 @@ async function cargarCombo({context}) {
         title: p.title,
         corto: p.title.replace(/^Chaqueta\s+impermeable\s+/i, ''),
         img: p.featuredImage?.url
-          ? `${p.featuredImage.url}${p.featuredImage.url.includes('?') ? '&' : '?'}width=520`
+          ? `${p.featuredImage.url}${p.featuredImage.url.includes('?') ? '&' : '?'}width=760`
           : '',
         alt: p.featuredImage?.altText || p.title,
         precio: variantes[0]?.precio ?? 0,
@@ -140,19 +140,28 @@ export default function ComboChaquetas() {
     if (data?.checkoutUrl) window.location.href = data.checkoutUrl;
   }, [data]);
 
-  const modelo = (slots, i) =>
-    productos.find((p) => p.handle === slots[i].handle) || null;
+  const buscar = (handle) => productos.find((p) => p.handle === handle) || null;
+  const modelo = (i) => buscar(slots[i].handle);
 
-  const elegirModelo = (i, handle) =>
-    setSlots((prev) => prev.map((s, k) => (k === i ? {handle, vid: null} : s)));
+  const tocar = (handle) =>
+    setSlots((prev) => {
+      const vacio = prev.findIndex((x) => !x.handle);
+      if (vacio >= 0)
+        return prev.map((x, k) => (k === vacio ? {handle, vid: null} : x));
+      return [{handle, vid: null}, {...prev[0]}];
+    });
+
+  const quitar = (i) =>
+    setSlots((prev) => prev.map((x, k) => (k === i ? {handle: null, vid: null} : x)));
 
   const elegirTalla = (i, vid) =>
-    setSlots((prev) => prev.map((s, k) => (k === i ? {...s, vid} : s)));
+    setSlots((prev) => prev.map((x, k) => (k === i ? {...x, vid} : x)));
 
-  const listos = slots.every((s) => s.vid);
+  const puestos = slots.filter((x) => x.handle).length;
+  const listos = slots.every((x) => x.vid);
 
-  const suma = slots.reduce((acc, s, i) => {
-    const p = modelo(slots, i);
+  const suma = slots.reduce((acc, s) => {
+    const p = buscar(s.handle);
     const v = p?.variantes.find((x) => x.vid === s.vid);
     return acc + (v?.precio ?? 0);
   }, 0);
@@ -172,97 +181,111 @@ export default function ComboChaquetas() {
         </span>
       </header>
 
-      <section className="cbc-intro">
-        <span className="cbc-sobre">Super combo</span>
+      <section className="chc-hero">
+        <span className="chc-kicker">Super combo</span>
         <h1>
-          Dos chaquetas.
+          Dos chaquetas
           <br />
-          <em>Un solo precio.</em>
+          por <em>$190.000</em>
         </h1>
-        <p>
-          Elige dos entre Sahara, Mojave y Rubicon. Cada una en su talla y
-          puedes repetir el mismo modelo. Las dos salen por {money(PACK)}.
-        </p>
+        <p>Elige dos entre Sahara, Mojave y Rubicon. Puedes repetir el mismo modelo.</p>
       </section>
 
-      {productos.length === 0 && (
-        <p className="cbc-error">No pudimos cargar las chaquetas del combo.</p>
-      )}
+      <section className="chc-paso" aria-label="Elige tus dos chaquetas">
+        <div className="chc-paso-rot">
+          <b>1</b>
+          <span>Elige tus dos chaquetas</span>
+          <i>{puestos} de 2</i>
+        </div>
 
-      {[0, 1].map((i) => {
-        const elegido = modelo(slots, i);
-        return (
-          <section key={i} className="chc-slot" aria-label={`Chaqueta ${i + 1}`}>
-            <div className="chc-rotulo">
-              <span>Chaqueta {i + 1}</span>
-              {elegido && (
-                <button
-                  type="button"
-                  className="chc-cambiar"
-                  onClick={() => elegirModelo(i, null)}
-                >
-                  Cambiar
-                </button>
-              )}
-            </div>
-
-            <div className="chc-modelos">
-              {productos.map((p) => {
-                const activa = slots[i].handle === p.handle;
-                return (
-                  <button
-                    key={p.handle}
-                    type="button"
-                    className={'cbc-item chc-modelo' + (activa ? ' is-on' : '')}
-                    onClick={() => elegirModelo(i, p.handle)}
-                    aria-pressed={activa}
-                  >
-                    <span className="cbc-img">
-                      {p.img && (
-                        <img src={p.img} alt={p.alt} loading="lazy" decoding="async" />
+        <div className="chc-grid">
+          {productos.map((p) => {
+            const veces = slots.filter((x) => x.handle === p.handle).length;
+            return (
+              <button
+                key={p.handle}
+                type="button"
+                className={'chc-card' + (veces ? ' is-on' : '')}
+                onClick={() => tocar(p.handle)}
+                aria-pressed={veces > 0}
+                aria-label={`${p.corto}, ${money(p.precio)}`}
+              >
+                <span className="chc-card-img">
+                  {p.img && <img src={p.img} alt={p.alt} loading="lazy" decoding="async" />}
+                  {veces > 0 && (
+                    <span className="chc-sellos">
+                      {slots.map((s, i) =>
+                        s.handle === p.handle ? <b key={i}>{i + 1}</b> : null
                       )}
                     </span>
-                    <span className="cbc-name">{p.corto}</span>
-                    <span className="cbc-price">{money(p.precio)}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {elegido && (
-              <div className="chc-tallas">
-                <span className="chc-tallas-rot">
-                  Talla · {elegido.corto}
+                  )}
                 </span>
-                <div className="chc-chips">
-                  {elegido.variantes.map((v) => {
-                    const activa = slots[i].vid === v.vid;
-                    return (
-                      <button
-                        key={v.vid}
-                        type="button"
-                        className={'chc-chip' + (activa ? ' is-on' : '')}
-                        disabled={!v.ok}
-                        onClick={() => elegirTalla(i, v.vid)}
-                        aria-pressed={activa}
-                      >
-                        {v.titulo}
+                <span className="chc-card-nom">{p.corto}</span>
+                <span className="chc-card-precio">{money(p.precio)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {puestos > 0 && (
+        <section className="chc-paso" aria-label="Tallas">
+          <div className="chc-paso-rot">
+            <b>2</b>
+            <span>Elige las tallas</span>
+          </div>
+
+          <div className="chc-resumen">
+            {[0, 1].map((i) => {
+              const m = modelo(i);
+              if (!m) return null;
+              return (
+                <div key={i} className="chc-linea">
+                  <span className="chc-linea-num">{i + 1}</span>
+                  <span className="chc-linea-img">
+                    {m.img && <img src={m.img} alt="" loading="lazy" decoding="async" />}
+                  </span>
+                  <div className="chc-linea-cuerpo">
+                    <div className="chc-linea-top">
+                      <span className="chc-linea-nom">{m.corto}</span>
+                      <button type="button" className="chc-quitar" onClick={() => quitar(i)}>
+                        Quitar
                       </button>
-                    );
-                  })}
+                    </div>
+                    <div className="chc-chips">
+                      {m.variantes.map((v) => {
+                        const activa = slots[i].vid === v.vid;
+                        return (
+                          <button
+                            key={v.vid}
+                            type="button"
+                            className={'chc-chip' + (activa ? ' is-on' : '')}
+                            disabled={!v.ok}
+                            onClick={() => elegirTalla(i, v.vid)}
+                            aria-pressed={activa}
+                          >
+                            {v.titulo}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            )}
-          </section>
-        );
-      })}
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {data?.error && <p className="cbc-error">{data.error}</p>}
 
       <div className="hc-barra-pago cbc-barra">
         <div>
-          <span>{listos ? 'Las dos' : 'Elige las dos'}</span>
+          <span>{listos ? 'Las dos' : puestos === 2 && !listos ? 'Falta la talla' : 'Elige las dos'}</span>
           <strong>{money(PACK)}</strong>
+          {puestos === 2 && listos && ahorro > 0 && (
+            <em className="chc-ahorro-bar">Ahorras {money(ahorro)}</em>
+          )}
         </div>
         <Form method="post" className="cbc-form">
           <input type="hidden" name="v0" value={slots[0].vid || ''} />
@@ -280,12 +303,6 @@ export default function ComboChaquetas() {
           </button>
         </Form>
       </div>
-
-      {listos && ahorro > 0 && (
-        <div className="cbc-ahorro">
-          Ahorras {money(ahorro)} frente a comprarlas sueltas
-        </div>
-      )}
 
       <Pie />
     </main>
