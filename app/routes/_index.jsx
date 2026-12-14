@@ -719,10 +719,10 @@ export default function HomeNuevo() {
 
       <section className="hn-cats" id="colecciones">
         {/* campaña: no reemplaza nada del home, se suma entre el hero y las colecciones */}
-        <section className="hn-bf" aria-label="Black Friday">
+        <section className="hn-bf" aria-label="Descuentos">
           <Link to="/black-friday" prefetch="intent" className="hn-bf-in">
             <span className="hn-bf-strip" aria-hidden="true" />
-            <span className="hn-bf-kicker">Black Friday · 27 al 30 de noviembre</span>
+            <span className="hn-bf-kicker">Descuentos · 27 al 30 de noviembre</span>
             <span className="hn-bf-title">
               Hasta <em>53%</em>
               <br />

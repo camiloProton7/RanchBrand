@@ -10,11 +10,11 @@ import {recordar} from '~/lib/cache';
 export const links = () => [{rel: 'stylesheet', href: styles}];
 
 export const meta = () => [
-  {title: 'Black Friday · The Ranch'},
+  {title: 'Descuentos · The Ranch'},
   {
     name: 'description',
     content:
-      'Black Friday en The Ranch: del 27 al 30 de noviembre, piezas con descuento puesto en la etiqueta. Hasta 53 % en gorras, chaquetas y botas.',
+      'Descuentos en The Ranch: del 27 al 30 de noviembre, piezas con descuento puesto en la etiqueta. Hasta 53 % en gorras, chaquetas y botas.',
   },
   {tagName: 'link', rel: 'canonical', href: 'https://ranch.com.co/black-friday'},
 ];
@@ -251,7 +251,7 @@ function Cuenta({cierre}) {
   ];
 
   return (
-    <div className="bf-reloj" aria-label="Cuenta regresiva del Black Friday">
+    <div className="bf-reloj" aria-label="Cuenta regresiva de los descuentos">
       {cajas.map(([rot, n]) => (
         <span className="bf-reloj-caja" key={rot}>
           <b>{n === null ? '--' : String(n).padStart(2, '0')}</b>

@@ -25,8 +25,8 @@ export default function FranjaBF() {
   if (oculta) return null;
 
   return (
-    <Link to="/black-friday" className="bf-franja-global" aria-label="Ir a Black Friday">
-      <b>Black Friday</b>
+    <Link to="/black-friday" className="bf-franja-global" aria-label="Ir a Descuentos">
+      <b>Descuentos</b>
       <span>Hasta 53% en la selección</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
         <path d="M5 12h13M12 5l7 7-7 7" />

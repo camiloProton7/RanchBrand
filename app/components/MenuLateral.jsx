@@ -130,7 +130,7 @@ export default function MenuLateral({tono = 'crema'}) {
               onClick={() => setAbierto(false)}
             >
               <span className="hn-bf-franja-txt">
-                <b>Black Friday</b>
+                <b>Descuentos</b>
                 <small>Hasta 53% en la selección</small>
               </span>
               <span className="hn-bf-franja-flecha" aria-hidden="true">
