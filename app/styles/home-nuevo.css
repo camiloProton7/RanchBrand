@@ -8190,7 +8190,7 @@ html.con-franja .hc-volver { margin-top: 6px; }
 .hn-panel-grupo.is-bono .hn-panel-flecha { color: #b34a2a; }
 
 /* ---------- combo de dos chaquetas ---------- */
-.chc { padding-bottom: 96px; }
+.chc { padding-bottom: 96px; margin: 0 0 16px; min-height: 72vh; }
 
 .chc-hero {
   padding: calc(84px + env(safe-area-inset-top)) 20px 28px;
